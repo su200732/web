@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江屿 | Personal</title>
+    <meta name="description" content="江屿的个人主页 - 创造者 / 开发者 / 设计者">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">江屿</a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">关于</a>
+                <a href="#skills" class="nav-link">技能</a>
+                <a href="#projects" class="nav-link">作品</a>
+                <a href="#contact" class="nav-link">联系</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" class="mobile-link">关于</a>
+        <a href="#skills" class="mobile-link">技能</a>
+        <a href="#projects" class="mobile-link">作品</a>
+        <a href="#contact" class="mobile-link">联系</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-greeting reveal">你好，我是</p>
+            <h1 class="hero-name reveal">江屿</h1>
+            <div class="hero-subtitle reveal">
+                <span class="typing-text" id="typingText"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+            <p class="hero-desc reveal">用代码构建想法，用设计讲述故事。</p>
+        </div>
+        <div class="scroll-indicator reveal">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-label reveal">关于我</div>
+            <div class="about-grid">
+                <div class="about-avatar reveal">
+                    <div class="avatar-frame">
+                        <div class="avatar-placeholder">
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <circle cx="60" cy="45" r="25" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 105c0-22 18-40 40-40s40 18 40 40" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h2 class="about-title reveal">创造有意义的数字体验</h2>
+                    <p class="about-desc reveal">
+                        我是一个热爱技术与设计的创造者。我相信好的产品应该是技术与美学的完美融合——
+                        就像你正在浏览的这个页面一样，简约而不简单。
+                    </p>
+                    <p class="about-desc reveal">
+                        我专注于前端开发与用户体验设计，喜欢探索新技术，也喜欢用代码实现那些天马行空的想法。
+                        每一行代码都是一次创造，每一个像素都值得被认真对待。
+                    </p>
+                    <div class="about-stats reveal">
+                        <div class="stat">
+                            <span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">年经验</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="20">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">个项目</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="1000">0</span><span class="stat-plus">+</span>
+                            <span class="stat-label">杯咖啡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-label reveal">技能</div>
+            <h2 class="section-title reveal">我的工具箱</h2>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>前端开发</h3>
+                    <div class="skill-tags">
+                        <span class="tag">HTML / CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Vue</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+                    <h3>后端开发</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Go</span>
+                        <span class="tag">数据库</span>
+                        <span class="tag">API 设计</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                    </div>
+                    <h3>UI / UX 设计</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">用户研究</span>
+                        <span class="tag">原型设计</span>
+                        <span class="tag">设计系统</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            <path d="M2 12h20M12 2c2.5 2.8 4 6.2 4 10s-1.5 7.2-4 10c-2.5-2.8-4-6.2-4-10s1.5-7.2 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>其他工具</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Git</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">CI/CD</span>
+                        <span class="tag">AI / ML</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-label reveal">作品</div>
+            <h2 class="section-title reveal">精选项目</h2>
+            <div class="projects-grid">
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <div class="project-placeholder">
+                            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="10" y="15" width="60" height="40" rx="4"/>
+                                <path d="M10 25h60"/>
+                                <circle cx="18" cy="20" r="2"/>
+                                <circle cx="26" cy="20" r="2"/>
+                                <path d="M35 55l5-8 5 6 7-12 8 14H35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                        </div>
+                        <h3>智能工作台</h3>
+                        <p>一个基于 AI 的效率工具平台，帮助团队自动化日常任务，提升协作效率。</p>
+                        <a href="#" class="project-link">
+                            了解更多
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <div class="project-placeholder">
+                            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="40" cy="40" r="25"/>
+                                <path d="M40 15v50M15 40h50"/>
+                                <circle cx="40" cy="40" r="12"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>Vue</span>
+                            <span>Python</span>
+                        </div>
+                        <h3>数据可视化面板</h3>
+                        <p>实时数据监控与分析平台，支持多维度数据展示和自定义图表配置。</p>
+                        <a href="#" class="project-link">
+                            了解更多
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <div class="project-placeholder">
+                            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="20" y="10" width="40" height="60" rx="8"/>
+                                <circle cx="40" cy="58" r="3"/>
+                                <rect x="28" y="18" width="24" height="30" rx="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>React Native</span>
+                            <span>Go</span>
+                        </div>
+                        <h3>社交日记 App</h3>
+                        <p>一款极简风格的日记应用，支持图文混排、心情记录和好友互动分享。</p>
+                        <a href="#" class="project-link">
+                            了解更多
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-label reveal">联系</div>
+            <h2 class="section-title reveal">让我们聊聊</h2>
+            <p class="contact-desc reveal">
+                无论是合作机会、项目咨询，还是只想打个招呼，都欢迎联系我。
+            </p>
+            <a href="mailto:hello@example.com" class="contact-email reveal">
+                hello@example.com
+            </a>
+            <div class="social-links reveal">
+                <a href="#" class="social-link" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter / X">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="微信">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05a6.127 6.127 0 01-.233-1.685c0-3.54 3.28-6.41 7.324-6.41.18 0 .354.014.53.025-.838-3.2-3.96-5.397-7.65-5.825zM5.785 5.99a1.01 1.01 0 110 2.02 1.01 1.01 0 010-2.02zm5.812 0a1.01 1.01 0 110 2.02 1.01 1.01 0 010-2.02zM24 14.622c0-3.34-3.237-6.05-7.23-6.05-3.996 0-7.233 2.71-7.233 6.05 0 3.341 3.237 6.05 7.233 6.05.827 0 1.62-.12 2.36-.336a.722.722 0 01.6.082l1.563.926a.272.272 0 00.14.045.244.244 0 00.242-.245c0-.06-.023-.12-.04-.178l-.32-1.233a.493.493 0 01.177-.554C23.005 18.3 24 16.6 24 14.622zm-9.684-.92a.843.843 0 110-1.686.843.843 0 010 1.686zm4.908 0a.843.843 0 110-1.686.843.843 0 010 1.686z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="M22 4L12 13 2 4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">江屿</span>
+                <span class="footer-copy">&copy; 2026 All rights reserved.</span>
+                <span class="footer-made">用心构建</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
