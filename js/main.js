@@ -5,54 +5,12 @@
 (function () {
     'use strict';
 
-    // --- Typing Effect ---
-    const typingEl = document.getElementById('typingText');
-    const phrases = [
-        '前端开发者',
-        'UI/UX 设计爱好者',
-        '终身学习者',
-        '创意工程师',
-        '开源贡献者'
-    ];
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    let typingDelay = 120;
-
-    function type() {
-        const current = phrases[phraseIdx];
-        if (isDeleting) {
-            typingEl.textContent = current.substring(0, charIdx - 1);
-            charIdx--;
-            typingDelay = 60;
-        } else {
-            typingEl.textContent = current.substring(0, charIdx + 1);
-            charIdx++;
-            typingDelay = 120;
-        }
-
-        if (!isDeleting && charIdx === current.length) {
-            typingDelay = 2000;
-            isDeleting = true;
-        } else if (isDeleting && charIdx === 0) {
-            isDeleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            typingDelay = 400;
-        }
-
-        setTimeout(type, typingDelay);
-    }
-
-    // Start typing after a short delay
-    setTimeout(type, 800);
-
     // --- Scroll Reveal (IntersectionObserver) ---
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver(
         (entries) => {
-            entries.forEach((entry, i) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    // Stagger delay based on element index within its parent
                     const siblings = entry.target.parentElement
                         ? Array.from(entry.target.parentElement.querySelectorAll('.reveal'))
                         : [];
@@ -91,23 +49,19 @@
     }
     animateGlow();
 
-    // Disable cursor glow on touch devices
     if ('ontouchstart' in window) {
         glow.style.display = 'none';
     }
 
     // --- Navigation Scroll Effect ---
     const nav = document.getElementById('nav');
-    let lastScroll = 0;
 
     function onScroll() {
-        const scrollY = window.scrollY;
-        if (scrollY > 50) {
+        if (window.scrollY > 50) {
             nav.classList.add('scrolled');
         } else {
             nav.classList.remove('scrolled');
         }
-        lastScroll = scrollY;
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -122,7 +76,6 @@
         mobileMenu.classList.toggle('open');
     });
 
-    // Close mobile menu on link click
     mobileMenu.querySelectorAll('.mobile-link').forEach((link) => {
         link.addEventListener('click', () => {
             navToggle.classList.remove('active');
@@ -130,45 +83,7 @@
         });
     });
 
-    // --- Number Counter Animation ---
-    const statNumbers = document.querySelectorAll('.stat-number');
-    const counterObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    animateCounter(entry.target);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.5 }
-    );
-
-    statNumbers.forEach((el) => counterObserver.observe(el));
-
-    function animateCounter(el) {
-        const target = parseInt(el.getAttribute('data-target'), 10);
-        const duration = 2000;
-        const start = performance.now();
-
-        function update(now) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease out quad
-            const eased = 1 - (1 - progress) * (1 - progress);
-            const current = Math.round(eased * target);
-
-            el.textContent = current.toLocaleString();
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    // --- Smooth Scroll for Nav Links ---
+    // --- Smooth Scroll ---
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -185,7 +100,7 @@
         });
     });
 
-    // --- Parallax on Hero Orbs (subtle) ---
+    // --- Parallax on Hero Orbs ---
     const heroOrbs = document.querySelectorAll('.hero-orb');
 
     function parallaxOrbs() {
@@ -200,7 +115,7 @@
     }
     parallaxOrbs();
 
-    // --- Active Nav Link Highlight ---
+    // --- Active Nav Link ---
     const sections = document.querySelectorAll('.section, .hero');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -222,5 +137,72 @@
     );
 
     sections.forEach((section) => activeObserver.observe(section));
+
+    // --- Gallery Lightbox ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    const galleryItems = Array.from(
+        document.querySelectorAll('.gallery-item:not(.placeholder-item)')
+    );
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+        if (galleryItems.length === 0) return;
+        currentIndex = index;
+        const item = galleryItems[currentIndex];
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-caption');
+
+        lightboxImg.src = img ? img.src : '';
+        lightboxImg.alt = img ? img.alt : '';
+        lightboxCaption.textContent = caption ? caption.textContent : '';
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+        if (galleryItems.length === 0) return;
+        currentIndex = (currentIndex + dir + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentIndex];
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-caption');
+
+        lightboxImg.style.opacity = '0';
+        setTimeout(() => {
+            lightboxImg.src = img ? img.src : '';
+            lightboxImg.alt = img ? img.alt : '';
+            lightboxCaption.textContent = caption ? caption.textContent : '';
+            lightboxImg.style.opacity = '1';
+        }, 200);
+    }
+
+    galleryItems.forEach((item, i) => {
+        item.addEventListener('click', () => openLightbox(i));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+    lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
 
 })();
